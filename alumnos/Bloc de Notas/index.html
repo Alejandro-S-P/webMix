@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloc de notas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Bloc de notas</h1>
+        <button id="btn-new-note" class="btn btn-primary">+ Nueva nota</button>
+      </div>
+      <ul id="notes-list" class="notes-list" aria-label="Lista de notas"></ul>
+    </aside>
+
+    <main class="main-content">
+      <div id="empty-state" class="empty-state">
+        <p>No hay ninguna nota seleccionada.</p>
+        <span>Crea una nueva nota o selecciona una existente en el panel izquierdo.</span>
+      </div>
+
+      <section id="editor-container" class="editor-container hidden">
+        <div class="editor-toolbar">
+          <div class="editor-meta">
+            <span id="note-date" class="note-date"></span>
+            <span id="save-status" class="save-status"></span>
+          </div>
+          <div class="editor-actions">
+            <button id="btn-save" class="btn btn-secondary">Guardar</button>
+            <button id="btn-delete" class="btn btn-danger">Eliminar</button>
+          </div>
+        </div>
+
+        <input
+          type="text"
+          id="note-title"
+          class="note-title-input"
+          placeholder="Título de la nota..."
+          maxlength="120"
+        />
+
+        <textarea
+          id="note-content"
+          class="note-content-input"
+          placeholder="Escribe tu nota aquí..."
+        ></textarea>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
