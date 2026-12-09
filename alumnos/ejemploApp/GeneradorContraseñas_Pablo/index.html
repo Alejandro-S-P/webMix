@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Generador de Contraseñas</h1>
+
+    <div class="result-box">
+      <input type="text" id="passwordOutput" readonly placeholder="Tu contraseña...">
+      <button id="copyBtn" title="Copiar contraseña">Copiar</button>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="length">Longitud: <span id="lengthVal">12</span></label>
+        <input type="range" id="length" min="4" max="32" value="12">
+      </div>
+
+      <div class="control-group">
+        <label><input type="checkbox" id="uppercase" checked> Incluir Mayúsculas (A-Z)</label>
+      </div>
+
+      <div class="control-group">
+        <label><input type="checkbox" id="lowercase" checked> Incluir Minúsculas (a-z)</label>
+      </div>
+
+      <div class="control-group">
+        <label><input type="checkbox" id="numbers" checked> Incluir Números (0-9)</label>
+      </div>
+
+      <div class="control-group">
+        <label><input type="checkbox" id="symbols" checked> Incluir Símbolos (!@#$...)</label>
+      </div>
+    </div>
+
+    <button id="generateBtn" class="btn-primary">Generar Contraseña</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
