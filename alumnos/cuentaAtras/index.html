@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta atras</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Cuenta atras</h1>
+    <div class="entradas">
+      <label>Minutos <input type="number" id="minutos" min="0" value="0" /></label>
+      <label>Segundos <input type="number" id="segundos" min="0" max="59" value="10" /></label>
+    </div>
+    <div id="display" class="display">00:10</div>
+    <div class="botones">
+      <button id="btnIniciar" type="button">Iniciar</button>
+      <button id="btnReiniciar" type="button">Reiniciar</button>
+    </div>
+    <p id="aviso" class="aviso" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
