@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizador de contraseñas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Analizador de contraseñas</h1>
+    <p class="aviso">Todo se analiza en tu navegador. La contraseña no se envía ni se guarda.</p>
+
+    <div class="campo">
+      <input type="password" id="password" placeholder="Escribe una contraseña" autocomplete="new-password">
+      <button type="button" id="toggle">Mostrar</button>
+    </div>
+
+    <div class="barra"><div id="nivel"></div></div>
+    <p id="etiqueta">Escribe algo para empezar</p>
+    <ul id="recomendaciones"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
