@@ -1,0 +1,43 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.contenedor {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 320px;
+}
+.entradas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.entradas input {
+  width: 70px;
+  padding: 0.4rem;
+  text-align: center;
+}
+.display {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+.botones button {
+  padding: 0.5rem 1rem;
+  margin: 0 0.25rem;
+  cursor: pointer;
+}
+.aviso {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-weight: bold;
+}
