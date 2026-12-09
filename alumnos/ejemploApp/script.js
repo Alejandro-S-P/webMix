@@ -1,89 +1,75 @@
-const pantalla = document.getElementById('pantalla');
-const contenedorBotones = document.querySelector('.botones');
+const opciones = ['piedra', 'papel', 'tijera'];
 
-let operacionActual = '';
+let victorias = 0;
+let derrotas = 0;
+let empates = 0;
 
-// Delegación de eventos para todos los botones
-contenedorBotones.addEventListener('click', (evento) => {
-    const boton = evento.target.closest('button');
-    if (!boton) return;
+// Elementos del DOM
+const spanVictorias = document.getElementById('victorias');
+const spanEmpates = document.getElementById('empates');
+const spanDerrotas = document.getElementById('derrotas');
+const detalleJugada = document.getElementById('detalle-jugada');
+const mensajeResultado = document.getElementById('mensaje-resultado');
+const botonesOpcion = document.querySelectorAll('.btn-opcion');
+const btnReiniciar = document.getElementById('btn-reiniciar');
 
-    const valor = boton.dataset.valor;
-    const accion = boton.dataset.accion;
-
-    if (valor !== undefined) {
-        agregarValor(valor);
-    } else if (accion === 'limpiar') {
-        limpiarPantalla();
-    } else if (accion === 'borrar') {
-        borrarUltimo();
-    } else if (accion === 'calcular') {
-        calcularResultado();
-    }
+// Escuchar clics en Piedra, Papel o Tijera
+botonesOpcion.forEach((boton) => {
+    boton.addEventListener('click', () => {
+        const eleccionUsuario = boton.dataset.eleccion;
+        jugarRonda(eleccionUsuario);
+    });
 });
 
-function agregarValor(valor) {
-    if (operacionActual === 'Error') {
-        operacionActual = '';
-    }
-    operacionActual += valor;
-    actualizarPantalla();
+// Reiniciar contadores
+btnReiniciar.addEventListener('click', () => {
+    victorias = 0;
+    derrotas = 0;
+    empates = 0;
+    actualizarMarcador();
+    detalleJugada.textContent = 'Elige una opción para empezar';
+    mensajeResultado.textContent = '';
+    mensajeResultado.className = '';
+});
+
+function obtenerEleccionOrdenador() {
+    const indiceAleatorio = Math.floor(Math.random() * opciones.length);
+    return opciones[indiceAleatorio];
 }
 
-function limpiarPantalla() {
-    operacionActual = '';
-    actualizarPantalla();
-}
+function jugarRonda(usuario) {
+    const ordenador = obtenerEleccionOrdenador();
 
-function borrarUltimo() {
-    if (operacionActual === 'Error') {
-        operacionActual = '';
+    detalleJugada.textContent = `Tú elegiste ${capitalizar(usuario)} — Ordenador eligió ${capitalizar(ordenador)}`;
+    mensajeResultado.className = '';
+
+    if (usuario === ordenador) {
+        empates++;
+        mensajeResultado.textContent = '¡Empate!';
+        mensajeResultado.classList.add('empate');
+    } else if (
+        (usuario === 'piedra' && ordenador === 'tijera') ||
+        (usuario === 'papel' && ordenador === 'piedra') ||
+        (usuario === 'tijera' && ordenador === 'papel')
+    ) {
+        victorias++;
+        mensajeResultado.textContent = '¡Ganaste!';
+        mensajeResultado.classList.add('ganaste');
     } else {
-        operacionActual = operacionActual.slice(0, -1);
-    }
-    actualizarPantalla();
-}
-
-function calcularResultado() {
-    if (operacionActual === '') return;
-
-    try {
-        // Evalúa solo expresiones matemáticas válidas
-        if (!/^[0-9+\-*/.() ]+$/.test(operacionActual)) {
-            throw new Error('Expresión no válida');
-        }
-
-        const resultado = Function(`"use strict"; return (${operacionActual})`)();
-
-        if (!isFinite(resultado)) {
-            operacionActual = 'Error';
-        } else {
-            // Redondea decimales largos de punto flotante (ej. 0.1 + 0.2)
-            operacionActual = String(Number(resultado.toFixed(8)));
-        }
-    } catch {
-        operacionActual = 'Error';
+        derrotas++;
+        mensajeResultado.textContent = 'Perdiste';
+        mensajeResultado.classList.add('perdiste');
     }
 
-    actualizarPantalla();
+    actualizarMarcador();
 }
 
-function actualizarPantalla() {
-    pantalla.value = operacionActual;
+function actualizarMarcador() {
+    spanVictorias.textContent = victorias;
+    spanEmpates.textContent = empates;
+    spanDerrotas.textContent = derrotas;
 }
 
-// Soporte para teclado físico
-document.addEventListener('keydown', (evento) => {
-    const tecla = evento.key;
-
-    if (/^[0-9+\-*/.]$/.test(tecla)) {
-        agregarValor(tecla);
-    } else if (tecla === 'Enter') {
-        evento.preventDefault();
-        calcularResultado();
-    } else if (tecla === 'Backspace') {
-        borrarUltimo();
-    } else if (tecla === 'Escape') {
-        limpiarPantalla();
-    }
-});
+function capitalizar(texto) {
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
