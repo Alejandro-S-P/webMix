@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Piedra, Papel o Tijera</h1>
+
+        <section class="marcador">
+            <div class="tarjeta-puntos">
+                <span>Victorias</span>
+                <strong id="victorias">0</strong>
+            </div>
+            <div class="tarjeta-puntos">
+                <span>Empates</span>
+                <strong id="empates">0</strong>
+            </div>
+            <div class="tarjeta-puntos">
+                <span>Derrotas</span>
+                <strong id="derrotas">0</strong>
+            </div>
+        </section>
+
+        <section class="opciones">
+            <button class="btn-opcion" data-eleccion="piedra">✊ Piedra</button>
+            <button class="btn-opcion" data-eleccion="papel">✋ Papel</button>
+            <button class="btn-opcion" data-eleccion="tijera">✌️ Tijera</button>
+        </section>
+
+        <section class="resultado">
+            <p id="detalle-jugada">Elige una opción para empezar</p>
+            <h2 id="mensaje-resultado"></h2>
+        </section>
+
+        <button id="btn-reiniciar" class="btn-reiniciar">Reiniciar marcador</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
