@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Propinas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Calculadora de Propinas</h1>
+
+    <div class="campo">
+      <label for="cuenta">Total de la cuenta (€):</label>
+      <input type="number" id="cuenta" placeholder="Ej: 45.50" min="0" step="0.01">
+    </div>
+
+    <div class="campo">
+      <label for="porcentaje">Porcentaje de propina (%):</label>
+      <select id="porcentaje">
+        <option value="5">5% (Básico)</option>
+        <option value="10" selected>10% (Normal)</option>
+        <option value="15">15% (Bueno)</option>
+        <option value="20">20% (Excelente)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="personas">Número de personas:</label>
+      <input type="number" id="personas" value="1" min="1">
+    </div>
+
+    <button id="calcular">Calcular propina</button>
+
+    <section class="resultados" id="resultados">
+      <p>Propina total: <strong id="propina-total">0.00 €</strong></p>
+      <p>Total con propina: <strong id="total-pagar">0.00 €</strong></p>
+      <p>Por persona: <strong id="total-persona">0.00 €</strong></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
