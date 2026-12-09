@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="juego">
+
+    <!-- Zona principal: el tablero y el mensaje que se superpone -->
+    <div class="zona-tablero">
+      <canvas id="tablero" width="300" height="600"></canvas>
+
+      <div id="mensaje" class="mensaje">
+        <h1 id="titulo">Tetris</h1>
+        <p id="subtitulo">Completa líneas para sumar puntos</p>
+        <button id="boton" type="button">Jugar</button>
+      </div>
+    </div>
+
+    <!-- Panel lateral: pieza siguiente, marcadores y controles -->
+    <aside class="panel">
+      <section>
+        <h2>Siguiente</h2>
+        <canvas id="siguiente" width="120" height="120"></canvas>
+      </section>
+
+      <section class="marcadores">
+        <div>
+          <span class="etiqueta">Puntos</span>
+          <span class="valor" id="puntos">0</span>
+        </div>
+        <div>
+          <span class="etiqueta">Líneas</span>
+          <span class="valor" id="lineas">0</span>
+        </div>
+        <div>
+          <span class="etiqueta">Nivel</span>
+          <span class="valor" id="nivel">1</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Controles</h2>
+        <dl class="controles">
+          <dt>← →</dt><dd>Mover</dd>
+          <dt>↑</dt><dd>Rotar</dd>
+          <dt>↓</dt><dd>Bajar</dd>
+          <dt>Espacio</dt><dd>Caída rápida</dd>
+          <dt>P</dt><dd>Pausa</dd>
+        </dl>
+      </section>
+    </aside>
+
+  </main>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
