@@ -1,0 +1,154 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1e293b;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #334155;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+    color: #38bdf8;
+}
+
+#categoria {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+}
+
+#categoria span {
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilos del dibujo SVG */
+.figure-container {
+    fill: transparent;
+    stroke: #f8fafc;
+    stroke-width: 4px;
+    stroke-linecap: round;
+    margin-bottom: 1rem;
+}
+
+.figure-part {
+    display: none;
+}
+
+/* Letras de la palabra secreta */
+.word-container {
+    display: flex;
+    gap: 10px;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.letter {
+    border-bottom: 3px solid #38bdf8;
+    display: inline-flex;
+    font-size: 2rem;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    width: 35px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Teclado en pantalla */
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.key {
+    background-color: #475569;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.key:hover:not(:disabled) {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+.key:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.key:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.key.correct {
+    background-color: #22c55e;
+    color: #fff;
+    opacity: 1;
+}
+
+.key.wrong {
+    background-color: #ef4444;
+    color: #fff;
+}
+
+/* Mensajes y botón de reinicio */
+.message {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    min-height: 1.5rem;
+}
+
+.play-btn {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+    margin: 0 auto;
+}
+
+.play-btn:hover {
+    background-color: #0284c7;
+    color: #fff;
+}
