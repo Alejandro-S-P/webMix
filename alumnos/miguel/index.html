@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="calculadora">
+
+    <!-- Pantalla: arriba la operación en curso, abajo el número actual -->
+    <div class="pantalla-caja">
+      <div id="historial" class="historial"></div>
+      <div id="pantalla" class="pantalla">0</div>
+    </div>
+
+    <!-- Teclado. Cada botón lleva un data-* que dice qué hace -->
+    <div class="teclado" id="teclado">
+      <button type="button" class="tecla accion" data-accion="borrar-todo">C</button>
+      <button type="button" class="tecla accion" data-accion="borrar-ultimo" aria-label="Borrar último dígito">⌫</button>
+      <button type="button" class="tecla accion" data-accion="porcentaje">%</button>
+      <button type="button" class="tecla operador" data-operador="/" aria-label="Dividir">÷</button>
+
+      <button type="button" class="tecla" data-numero="7">7</button>
+      <button type="button" class="tecla" data-numero="8">8</button>
+      <button type="button" class="tecla" data-numero="9">9</button>
+      <button type="button" class="tecla operador" data-operador="*" aria-label="Multiplicar">×</button>
+
+      <button type="button" class="tecla" data-numero="4">4</button>
+      <button type="button" class="tecla" data-numero="5">5</button>
+      <button type="button" class="tecla" data-numero="6">6</button>
+      <button type="button" class="tecla operador" data-operador="-" aria-label="Restar">−</button>
+
+      <button type="button" class="tecla" data-numero="1">1</button>
+      <button type="button" class="tecla" data-numero="2">2</button>
+      <button type="button" class="tecla" data-numero="3">3</button>
+      <button type="button" class="tecla operador" data-operador="+" aria-label="Sumar">+</button>
+
+      <button type="button" class="tecla accion" data-accion="signo" aria-label="Cambiar signo">±</button>
+      <button type="button" class="tecla" data-numero="0">0</button>
+      <button type="button" class="tecla" data-accion="punto" aria-label="Coma decimal">,</button>
+      <button type="button" class="tecla igual" data-accion="igual" aria-label="Igual">=</button>
+    </div>
+
+  </main>
+
+  <script src="calculadora.js"></script>
+</body>
+</html>
