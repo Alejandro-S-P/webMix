@@ -1,0 +1,122 @@
+/* ---------- Variables de color ---------- */
+:root {
+  --fondo-pagina: #e9e4d8;
+  --fondo-calculadora: #1f3b3a;
+  --fondo-pantalla: #152928;
+  --tecla: #2c514f;
+  --tecla-hover: #36625f;
+  --tecla-accion: #3d6a67;
+  --operador: #e0a234;
+  --operador-hover: #edb24a;
+  --texto: #f3efe4;
+  --texto-suave: #9bb5b1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fondo-pagina);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+/* ---------- Calculadora ---------- */
+.calculadora {
+  width: 320px;
+  max-width: 100%;
+  padding: 18px;
+  background: var(--fondo-calculadora);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Pantalla ---------- */
+.pantalla-caja {
+  height: 110px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  background: var(--fondo-pantalla);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.historial {
+  min-height: 1.3em;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+.pantalla {
+  max-width: 100%;
+  color: var(--texto);
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Cuando el número es largo, reducimos la letra (lo pone el JS) */
+.pantalla.mediano {
+  font-size: 1.9rem;
+}
+
+.pantalla.pequeno {
+  font-size: 1.3rem;
+}
+
+/* ---------- Teclado ---------- */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tecla {
+  padding: 16px 0;
+  font: inherit;
+  font-size: 1.4rem;
+  color: var(--texto);
+  background: var(--tecla);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.05s;
+}
+
+.tecla:hover {
+  background: var(--tecla-hover);
+}
+
+.tecla:active {
+  transform: scale(0.96);
+}
+
+.tecla:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+
+.tecla.accion {
+  background: var(--tecla-accion);
+}
+
+.tecla.operador,
+.tecla.igual {
+  color: #2a1c03;
+  background: var(--operador);
+}
+
+.tecla.operador:hover,
+.tecla.igual:hover {
+  background: var(--operador-hover);
+}
